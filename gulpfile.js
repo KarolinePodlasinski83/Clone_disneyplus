@@ -3,9 +3,9 @@ const sass = require('gulp-sass')(require('sass'));
 const imagemin = require('gulp-imagemin');
 
 function styles() {
-    return gulp.src('./src/styles/*main.scss')
-    .pipe(sass({outputStyle: 'compressed'}))
-    .pipe(gulp.dest('./dist/css'));
+    return gulp.src('./src/styles/main.scss')
+        .pipe(sass({ outputStyle: 'compressed' }).on('error', sass.logError))
+        .pipe(gulp.dest('./dist/css'));
 }
 
 function images() {
@@ -14,9 +14,9 @@ function images() {
         .pipe(gulp.dest('./dist/images'));
 }
 
-
-exports.default = gulp.parallel(styles,images);
-
-exports.watch = function() {
-    gulp.watch('./src/styles/*main.scss', gulp.parallel(styles))
+function watchFiles() {
+    gulp.watch('./src/styles/**/*.scss', styles);
 }
+
+exports.default = gulp.parallel(styles, images);
+exports.watch = watchFiles;
